@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ประวัตินักศึกษา | นางสาวนริศรา โนนจุ้ย</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        /* =========================
+           RESET
+        ========================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background: #f4f6ff;
+            color: #1e293b;
+            line-height: 1.7;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+        header {
+            background: linear-gradient(135deg, #4338ca, #6366f1);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            color: #e0e7ff;
+        }
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+        nav {
+            background: #312e81;
+            padding: 12px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        nav a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background: #6366f1;
+            transform: translateY(-2px);
+        }
+
+        /* =========================
+           MAIN CONTAINER
+        ========================= */
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        /* =========================
+           PROFILE HERO
+        ========================= */
+        .profile {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px #00000010;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile h2 {
+            color: #4338ca;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .profile-photo {
+            width: 220px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 18px;
+            border: 5px solid #c7d2fe;
+            box-shadow: 0 5px 15px #00000020;
+            margin-bottom: 20px;
+        }
+
+        .profile-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #3730a3;
+        }
+
+        .student-id {
+            display: inline-block;
+            margin-top: 8px;
+            background: #eef2ff;
+            color: #4338ca;
+            padding: 7px 18px;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+
+        /* =========================
+           SECTION TITLE
+        ========================= */
+        .section-title {
+            text-align: center;
+            color: #4338ca;
+            font-size: 26px;
+            margin: 35px 0 20px;
+        }
+
+        /* =========================
+           INFORMATION
+        ========================= */
+        .info-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #00000008;
+            border-left: 5px solid #6366f1;
+        }
+
+        .info-card p {
+            margin: 10px 0;
+            font-size: 18px;
+        }
+
+        /* =========================
+           SCHOOL CARDS
+        ========================= */
+        .schools {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .school-card {
+            background: white;
+            flex: 1 1 300px;
+            max-width: 450px;
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 5px 18px #00000010;
+            transition: 0.3s;
+        }
+
+        .school-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px #00000018;
+        }
+
+        .school-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .school-card h3 {
+            color: #4338ca;
+            margin-bottom: 10px;
+        }
+
+        .school-card p {
+            color: #64748b;
+            margin-bottom: 15px;
+        }
+
+        .school-card a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* =========================
+           BUTTON
+        ========================= */
+        .btn {
+            display: inline-block;
+            background: #4338ca;
+            color: white !important;
+            padding: 10px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #312e81;
+        }
+
+        /* =========================
+           MAP
+        ========================= */
+        .map-box {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 5px 18px #00000010;
+        }
+
+        .map-box iframe {
+            width: 100%;
+            height: 400px;
+            border: 0;
+            border-radius: 12px;
+        }
+
+        .map-button {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+        footer {
+            background: #312e81;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+        @media (max-width: 600px) {
+
+            header h1 {
+                font-size: 25px;
+            }
+
+            nav ul {
+                gap: 5px;
+            }
+
+            nav a {
+                padding: 8px 12px;
+                font-size: 14px;
+            }
+
+            .container {
+                padding: 12px;
+                margin: 20px auto;
+            }
+
+            .profile {
+                padding: 20px;
+            }
+
+            .profile h2 {
+                font-size: 23px;
+            }
+
+            .profile-photo {
+                width: 190px;
+                height: 220px;
+            }
+
+            .profile-name {
+                font-size: 21px;
+            }
+
+            .section-title {
+                font-size: 23px;
+            }
+
+            .school-card img {
+                height: 190px;
+            }
+
+            .map-box {
+                padding: 12px;
+            }
+
+            .map-box iframe {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>เว็บไซต์ประวัตินักศึกษา</h1>
+        <p>Student Profile Website</p>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <ul>
+            <li><a href="index.html">หน้าหลัก</a></li>
+            <li><a href="portfolio.html">นายทินภัทร</a></li>
+            <li><a href="portfolio_3.html">นางสาวนริศรา</a></li>
+        </ul>
+    </nav>
+
+    <!-- MAIN -->
+    <main class="container">
+
+        <!-- PROFILE -->
+        <section class="profile">
+
+            <h2>ข้อมูลประวัติส่วนตัว</h2>
+
+            <img src="รูปพี.jpg"
+                 alt="รูปถ่ายนางสาวนริศรา โนนจุ้ย"
+                 class="profile-photo">
+
+            <p class="profile-name">
+                นางสาวนริศรา โนนจุ้ย
+            </p>
+
+            <p class="student-id">
+                รหัสนักศึกษา 69319090075
+            </p>
+
+        </section>
+
+        <!-- PERSONAL INFORMATION -->
+        <section>
+
+            <h2 class="section-title">ข้อมูลส่วนตัว</h2>
+
+            <div class="info-card">
+
+                <p>
+                    <strong>ชื่อ-นามสกุล:</strong>
+                    นางสาวนริศรา โนนจุ้ย
+                </p>
+
+                <p>
+                    <strong>รหัสนักศึกษา:</strong>
+                    69319090075
+                </p>
+
+                <p>
+                    <strong>สถานศึกษา:</strong>
+                    วิทยาลัยเทคนิคนครสวรรค์
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- EDUCATION -->
+        <section>
+
+            <h2 class="section-title">สถานศึกษาของฉัน</h2>
+
+            <div class="schools">
+
+                <!-- OLD SCHOOL -->
+                <div class="school-card">
+
+                    <a href="https://www.google.com/maps/search/?api=1&query=โรงเรียนแม่วงก์พิทยาคม"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <img src="aqe.jpg"
+                             alt="โรงเรียนแม่วงก์พิทยาคม">
+
+                        <h3>โรงเรียนแม่วงก์พิทยาคม</h3>
+
+                    </a>
+
+                    <p>สถานศึกษาเดิม</p>
+
+                    <a class="btn"
+                       href="https://www.google.com/maps/search/?api=1&query=โรงเรียนแม่วงก์พิทยาคม"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        ดูตำแหน่งโรงเรียน
+
+                    </a>
+
+                </div>
+
+                <!-- CURRENT SCHOOL -->
+                <div class="school-card">
+
+                    <a href="https://www.nkstec.ac.th/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <img src="Tech.jpg"
+                             alt="วิทยาลัยเทคนิคนครสวรรค์">
+
+                        <h3>วิทยาลัยเทคนิคนครสวรรค์</h3>
+
+                    </a>
+
+                    <p>สถานศึกษาปัจจุบัน</p>
+
+                    <a class="btn"
+                       href="https://www.nkstec.ac.th/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        เข้าเว็บไซต์วิทยาลัย
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- GOOGLE MAP -->
+        <section>
+
+            <h2 class="section-title">แผนที่วิทยาลัยเทคนิคนครสวรรค์</h2>
+
+            <div class="map-box">
+
+                <iframe
+                    src="https://maps.google.com/maps?q=วิทยาลัยเทคนิคนครสวรรค์&t=&z=15&output=embed"
+                    title="แผนที่วิทยาลัยเทคนิคนครสวรรค์"
+                    loading="lazy"
+                    allowfullscreen>
+                </iframe>
+
+                <div class="map-button">
+
+                    <a class="btn"
+                       href="https://www.google.com/maps/search/?api=1&query=วิทยาลัยเทคนิคนครสวรรค์"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        เปิด Google Maps
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>เว็บไซต์ประวัตินักศึกษา</p>
+
+        <p>นางสาวนริศรา โนนจุ้ย</p>
+
+        <p>จัดทำเพื่อการศึกษา</p>
+
+    </footer>
+
+</body>
+</html>

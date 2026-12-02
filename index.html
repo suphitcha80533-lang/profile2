@@ -2,53 +2,247 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>เว็บไซต์ประวัตินักศึกษา</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ระบบจัดทำโปสเตอร์ A4 และ A3</title>
 
-    <link rel="stylesheet" href="style.css">
+<style>
+* {
+    box-sizing: border-box;
+}
 
-    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+body {
+    margin: 0;
+    padding: 20px;
+    background: #e5e7eb;
+    font-family: Arial, sans-serif;
+}
+
+.menu {
+    max-width: 700px;
+    margin: auto auto 25px;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 12px #0002;
+}
+
+h2 {
+    color: #4338ca;
+}
+
+.upload-box {
+    margin: 20px 0;
+    padding: 25px;
+    border: 2px dashed #4338ca;
+    border-radius: 10px;
+    background: #eef2ff;
+}
+
+input[type="file"] {
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+}
+
+button {
+    padding: 12px 22px;
+    margin: 7px;
+    border: none;
+    border-radius: 8px;
+    background: #4338ca;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #312e81;
+}
+
+.poster {
+    margin: auto;
+    width: 100%;
+    max-width: 1200px;
+    background: white;
+    text-align: center;
+}
+
+.poster img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+#message {
+    color: #dc2626;
+    margin-top: 10px;
+}
+
+/* ตั้งค่าหน้ากระดาษตอนพิมพ์ */
+@media print {
+    body {
+        margin: 0;
+        padding: 0;
+        background: white;
+    }
+
+    .menu {
+        display: none !important;
+    }
+
+    .poster {
+        margin: 0;
+        max-width: none;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .poster img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<header>
-    <h1>เว็บไซต์ประวัตินักศึกษา</h1>
-</header>
+<div class="menu">
 
-<main class="container">
+    <h2>ระบบจัดทำโปสเตอร์</h2>
+    <p>เลือกรูปภาพและกำหนดขนาดกระดาษ</p>
 
-    <section class="welcome">
-        <h2>ยินดีต้อนรับเข้าสู่เว็บไซต์</h2>
-        <p>เลือกชมประวัติส่วนตัวของนักศึกษาได้ที่นี่</p>
-    </section>
+    <!-- ช่องใส่รูปภาพ -->
+    <div class="upload-box">
+        <h3>เลือกรูปภาพจากคอมพิวเตอร์</h3>
 
-    <section class="profiles">
+        <input
+            type="file"
+            id="imageInput"
+            accept="image/*"
+        >
 
-        <div class="profile-card">
-            <h3>ประวัตินักศึกษาคนที่ 1</h3>
-            <p>ชื่อ-นามสกุล: นายทินภัทร อยู่คง</p>
-            <a class="student-link" href="portfolio.html">
-                ดูประวัติส่วนตัว
-            </a>
-        </div>
+        <p>รองรับ JPG, PNG และ WEBP</p>
+    </div>
 
-        <div class="profile-card">
-            <h3>ประวัตินักศึกษาคนที่ 2</h3>
-            <p>ชื่อ-นามสกุล: นางสาวนริศรา โนนจุ้ย</p>
-            <a class="student-link" href="portforlio-2.html">
-                ดูประวัติส่วนตัว
-            </a>
-        </div>
+    <!-- ปุ่มพิมพ์ -->
+    <h3>เลือกขนาดกระดาษ</h3>
 
-    </section>
+    <button onclick="printPoster('A4')">
+        พิมพ์ขนาด A4
+    </button>
 
-</main>
+    <button onclick="printPoster('A3')">
+        พิมพ์ขนาด A3 แนวนอน
+    </button>
 
-<footer>
-    <p>เว็บไซต์ประวัตินักศึกษา | จัดทำเพื่อการศึกษา</p>
-</footer>
+    <p id="message"></p>
+
+</div>
+
+<!-- พื้นที่แสดงรูป -->
+<div class="poster" id="poster">
+    <img
+        id="posterImage"
+        src="asm.png"
+        alt="ตัวอย่างโปสเตอร์"
+    >
+</div>
+
+<script>
+
+// เลือกรูปภาพจากคอมพิวเตอร์
+const imageInput = document.getElementById("imageInput");
+const posterImage = document.getElementById("posterImage");
+const message = document.getElementById("message");
+
+let imageURL = null;
+
+imageInput.addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        message.textContent = "กรุณาเลือกไฟล์รูปภาพ";
+        return;
+    }
+
+    if (imageURL) {
+        URL.revokeObjectURL(imageURL);
+    }
+
+    imageURL = URL.createObjectURL(file);
+
+    posterImage.src = imageURL;
+
+    message.style.color = "green";
+    message.textContent = "เลือกรูปภาพสำเร็จแล้ว";
+
+});
+
+// พิมพ์โปสเตอร์
+function printPoster(size) {
+
+    if (!posterImage.complete || posterImage.naturalWidth === 0) {
+        alert("กรุณาเลือกรูปภาพก่อนพิมพ์");
+        return;
+    }
+
+    const oldStyle = document.getElementById("printStyle");
+
+    if (oldStyle) {
+        oldStyle.remove();
+    }
+
+    const style = document.createElement("style");
+    style.id = "printStyle";
+
+    if (size === "A4") {
+
+        style.textContent = `
+            @page {
+                size: A4 portrait;
+                margin: 0;
+            }
+
+            @media print {
+                .poster {
+                    width: 210mm;
+                    height: 297mm;
+                }
+            }
+        `;
+
+    } else {
+
+        style.textContent = `
+            @page {
+                size: A3 landscape;
+                margin: 0;
+            }
+
+            @media print {
+                .poster {
+                    width: 420mm;
+                    height: 297mm;
+                }
+            }
+        `;
+    }
+
+    document.head.appendChild(style);
+
+    window.print();
+}
+
+</script>
 
 </body>
 </html>
